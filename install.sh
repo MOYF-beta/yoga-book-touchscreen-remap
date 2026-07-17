@@ -5,14 +5,21 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SCRIPT_SRC="${SCRIPT_DIR}/src/touchscreen-remap.py"
 SERVICE_SRC="${SCRIPT_DIR}/systemd/touchscreen-remap.service"
 RULE_SRC="${SCRIPT_DIR}/udev/70-touchscreen-remap.rules"
 MODULE_SRC="${SCRIPT_DIR}/modules-load/uinput.conf"
-DEST_SCRIPT="/usr/local/bin/touchscreen-remap.py"
+CONF_SRC="${SCRIPT_DIR}/touchscreen-remap.conf.example"
+DEST_SCRIPT="/usr/local/bin/touchscreen-remap"
+DEST_CONF="/etc/touchscreen-remap.conf"
 
-echo "==> Installing remapper to ${DEST_SCRIPT}"
-sudo install -D -m755 "${SCRIPT_SRC}" "${DEST_SCRIPT}"
+echo "==> Building touchscreen-remap"
+make -C "${SCRIPT_DIR}"
+
+echo "==> Installing binary to ${DEST_SCRIPT}"
+sudo install -D -m755 "${SCRIPT_DIR}/touchscreen-remap" "${DEST_SCRIPT}"
+
+echo "==> Installing config file to ${DEST_CONF}"
+sudo install -D -m644 "${CONF_SRC}" "${DEST_CONF}"
 
 echo "==> Installing systemd unit"
 sudo install -D -m644 "${SERVICE_SRC}" /etc/systemd/system/touchscreen-remap.service

@@ -6,3 +6,6 @@ __pycache__/
 venv/
 *.tar.zst
 *.pkg.tar.*
+
+# C++ build output
+touchscreen-remap

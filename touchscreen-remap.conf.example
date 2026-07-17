@@ -1,0 +1,21 @@
+# /etc/touchscreen-remap.conf
+#
+# Configuration for touchscreen-remap daemon.
+# Format: [section] / key = value
+#
+# Lines starting with # or ; are comments.
+
+[general]
+virtual_vendor = 0x17ef   # Used for all virtual devices
+
+[top]
+name_match      = Touchscreen Top
+virtual_name    = Yoga Book 9 Touchscreen Top
+virtual_product = 0x6162   # Must be unique
+rotate_180      = true
+
+[bottom]
+name_match      = Touchscreen Bottom
+virtual_name    = Yoga Book 9 Touchscreen Bottom
+virtual_product = 0x6163
+rotate_180      = false

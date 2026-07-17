@@ -6,7 +6,7 @@ Wants=systemd-udevd.service
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/touchscreen-remap.py
+ExecStart=/usr/local/bin/touchscreen-remap --config /etc/touchscreen-remap.conf
 # Raw access to /dev/input/event* and /dev/uinput requires root.
 User=root
 Restart=always
