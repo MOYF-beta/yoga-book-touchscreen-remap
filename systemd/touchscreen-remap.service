@@ -1,0 +1,18 @@
+[Unit]
+Description=Touchscreen Virtual Device Remapper
+After=systemd-udevd.service systemd-logind.service
+Wants=systemd-udevd.service
+# Tolerate hot (un)plug and crashes; never leave the user without touch.
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/touchscreen-remap.py
+# Raw access to /dev/input/event* and /dev/uinput requires root.
+User=root
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

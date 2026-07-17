@@ -1,0 +1,10 @@
+# Disable physical touchscreens from libinput so mutter doesn't process them.
+# The touchscreen-remap service reads these devices directly via evdev and
+# forwards events to virtual uinput devices with unique vendor:product IDs.
+#
+# Virtual devices have different names so this rule won't match them.
+#
+# Adjust the ATTRS{name} glob to match your physical touchscreen device names.
+ACTION=="add|change", KERNEL=="event[0-9]*", \
+  ATTRS{name}=="INGENIC Gadget Serial and keyboard Touchscreen *", \
+  ENV{LIBINPUT_IGNORE_DEVICE}="1"
